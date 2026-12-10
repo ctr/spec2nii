@@ -38,24 +38,24 @@ jobs:
       fail-fast: false
       matrix:
         os: [ubuntu-latest, macos-latest, windows-latest]
-        steps:
-          - uses: actions/checkout@v6
-          with:
-            submodules: true
-            lfs: true
-            - uses: prefix-dev/setup-pixi@v0.9.4
-            with:
-              pixi-version: v0.84.2
-              manifest-path: pyproject.toml
-              cache: false
-              activate-environment: false
-              - name: Install dependencies
-              run: pixi install --frozen -e py314
-              - name: Lint
-              continue-on-error: true
-              run: pixi run --frozen -e py314 lint
-              - name: Run pytest
-              run: pixi run --frozen -e py314 test
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          submodules: true
+          lfs: true
+      - uses: prefix-dev/setup-pixi@v0.9.4
+        with:
+          pixi-version: v0.84.2
+          manifest-path: pyproject.toml
+          cache: false
+          activate-environment: false
+      - name: Install dependencies
+        run: pixi install --frozen -e py314
+      - name: Lint
+        continue-on-error: true
+        run: pixi run --frozen -e py314 lint
+      - name: Run pytest
+        run: pixi run --frozen -e py314 test
 
   # ###########
   # 3. PR tests
